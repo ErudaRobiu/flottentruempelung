@@ -34,7 +34,7 @@ body {
   padding: 0 20px;
 }
 
-a {
+a:where(:not([class*="text-"])) {
   text-decoration: none;
   color: inherit;
 }

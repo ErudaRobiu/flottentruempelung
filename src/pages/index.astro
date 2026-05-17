@@ -18,23 +18,27 @@ import "../styles/global.css";
 
   <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-white border-b border-border-gray">
-    <div class="container flex items-center justify-between py-3">
-      <a href="/">
-        <img src="/images/flott-logo.png" alt="FlottEntrümpelung" class="h-8 md:h-10" width="490" height="64" />
-      </a>
-      <nav class="hidden md:flex items-center gap-6 font-medium text-[15px]">
-        <a href="/" class="text-primary font-semibold">Home</a>
-        <a href="/preise/" class="text-secondary hover:text-primary transition-colors">Preise</a>
-        <a href="/kontakt/" class="text-secondary hover:text-primary transition-colors">Kontakt</a>
-      </nav>
-      <button id="mobile-menu-btn" class="md:hidden text-2xl text-secondary p-2" aria-label="Menu Toggle">
-        <i class="fas fa-bars"></i>
-      </button>
+    <div class="container grid grid-cols-[1fr_2fr] items-center">
+      <div class="py-2.5">
+        <a href="/">
+          <img src="/images/flott-logo.png" alt="FlottEntrümpelung" width="490" height="64" />
+        </a>
+      </div>
+      <div class="flex justify-end items-center">
+        <nav class="hidden md:flex items-center gap-0">
+          <a href="/" aria-current="page" class="px-5 py-3 text-accent font-semibold text-[15px]">Home</a>
+          <a href="/preise/" class="px-5 py-3 text-secondary font-semibold text-[15px] hover:text-primary transition-colors">Preise</a>
+          <a href="/kontakt/" class="px-5 py-3 text-secondary font-semibold text-[15px] hover:text-primary transition-colors">Kontakt</a>
+        </nav>
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-secondary" aria-label="Menu Toggle">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
     </div>
-    <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-border-gray">
-      <a href="/" class="block px-6 py-4 font-medium text-primary bg-light-gray text-lg">Home</a>
-      <a href="/preise/" class="block px-6 py-4 font-medium text-secondary hover:bg-primary hover:text-white text-lg transition-colors">Preise</a>
-      <a href="/kontakt/" class="block px-6 py-4 font-medium text-secondary hover:bg-primary hover:text-white text-lg transition-colors">Kontakt</a>
+    <nav id="mobile-menu" class="hidden md:hidden bg-white w-full">
+      <a href="/" aria-current="page" class="block px-5 py-3.5 text-[23px] font-medium bg-primary text-white">Home</a>
+      <a href="/preise/" class="block px-5 py-3.5 text-[23px] font-medium text-secondary hover:bg-primary hover:text-white transition-colors">Preise</a>
+      <a href="/kontakt/" class="block px-5 py-3.5 text-[23px] font-medium text-secondary hover:bg-primary hover:text-white transition-colors">Kontakt</a>
     </nav>
   </header>
 
@@ -117,57 +121,62 @@ import "../styles/global.css";
 
       <!-- Right: Form -->
       <div id="anfrage" class="reveal" style="transition-delay: 100ms;">
-        <div class="bg-white rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.15)] border border-light-gray p-5 md:p-6">
-          <h3 class="text-xl font-semibold text-primary">Angebot einholen</h3>
-          <p class="text-text-gray text-sm -mt-1 mb-2">KOSTENLOS & UNVERBINDLICH</p>
-          <div class="border-t border-primary mb-4"></div>
+        <div class="bg-white rounded-lg shadow-[0_0_34px_rgba(0,0,0,0.19)] border border-light-gray p-2.5 md:p-2.5">
+          <div class="text-center mb-1">
+            <h3 class="text-xl font-semibold text-primary">Angebot einholen</h3>
+            <p class="text-text-gray text-sm">KOSTENLOS & UNVERBINDLICH</p>
+          </div>
+          <div class="border-t border-primary mb-6"></div>
 
-          <form class="space-y-3" name="Anfrage" method="post" action="#">
+          <form class="space-y-4 px-4 pb-2" name="Anfrage" method="post" action="#">
             <div>
-              <label class="block font-medium text-sm mb-1">Adresse <span class="text-red-500">*</span></label>
+              <label class="block font-medium text-base mb-1">Adresse <span class="text-red-500">*</span></label>
               <input type="text" placeholder="Adresse" required class="form-input" />
             </div>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block font-medium text-sm mb-1">Objekte</label>
-                <div class="space-y-1.5 text-sm">
-                  {["Wohnung", "Haus", "Keller", "Garage", "Messiwohnung", "Betrieb", "Sonstiges"].map(item => (
-                    <label class="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" value={item} class="accent-accent" />
-                      <span>{item}</span>
-                    </label>
-                  ))}
+                <label class="block font-medium text-base mb-2">Objekte</label>
+                <div class="flex flex-wrap gap-x-4 gap-y-1 text-base">
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Wohnung" /> Wohnung</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Haus" /> Haus</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Keller" /> Keller</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Garage" /> Garage</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Messiwohnung" /> Messiwohnung</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Betrieb" /> Betrieb</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="Sonstiges" /> Sonstiges</label>
                 </div>
               </div>
               <div>
-                <label class="block font-medium text-sm mb-1">Ergänzungen</label>
-                <textarea rows="5" placeholder="Beschreiben Sie was entrümpelt wird." class="form-input resize-none"></textarea>
+                <label class="block font-medium text-base mb-2">Ergänzungen</label>
+                <textarea rows="4" placeholder="Beschreiben Sie was entrümpelt wird." class="form-input"></textarea>
               </div>
             </div>
             <div>
-              <label class="block font-medium text-sm mb-1">Name <span class="text-red-500">*</span></label>
+              <label class="block font-medium text-base mb-1">Name <span class="text-red-500">*</span></label>
               <input type="text" placeholder="Name" required class="form-input" />
             </div>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block font-medium text-sm mb-1">Telefon <span class="text-red-500">*</span></label>
+                <label class="block font-medium text-base mb-1">Telefon <span class="text-red-500">*</span></label>
                 <input type="tel" placeholder="Telefon" required class="form-input" />
               </div>
               <div>
-                <label class="block font-medium text-sm mb-1">Email <span class="text-red-500">*</span></label>
+                <label class="block font-medium text-base mb-1">Email <span class="text-red-500">*</span></label>
                 <input type="email" placeholder="Email" required class="form-input" />
               </div>
             </div>
-            <button type="submit" class="w-full btn-accent font-medium py-3 rounded flex items-center justify-center gap-2 text-[15px]">
-              <span>Abschicken</span>
-              <i class="fas fa-angle-right"></i>
-            </button>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-accent font-medium py-3 px-8 rounded flex items-center gap-2 text-[15px]">
+                <span>Abschicken</span>
+                <i class="fas fa-angle-right"></i>
+              </button>
+            </div>
           </form>
 
-          <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-4 text-xs text-secondary">
-            <li class="flex items-center gap-1"><i class="far fa-clock text-accent"></i> Angebot innerhalb von wenigen Minuten</li>
-            <li class="flex items-center gap-1"><i class="far fa-check-circle text-accent"></i> 100% kostenlos</li>
-            <li class="flex items-center gap-1"><i class="fas fa-lock text-accent text-[10px]"></i> Sichere Übertragung der Daten</li>
+          <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-3 px-4 pb-2 text-[11px] text-secondary">
+            <li class="flex items-center gap-1"><i class="far fa-clock text-secondary"></i> Angebot innerhalb von wenigen Minuten</li>
+            <li class="flex items-center gap-1"><i class="far fa-check-circle text-secondary"></i> 100% kostenlos</li>
+            <li class="flex items-center gap-1"><i class="fas fa-lock text-secondary text-[10px]"></i> Sichere Übertragung der Daten</li>
           </ul>
         </div>
       </div>
@@ -354,7 +363,7 @@ import "../styles/global.css";
     <div class="container flex items-center justify-between text-white text-sm">
       <p>© FlottEntrümpelung</p>
       <div class="text-right">
-        <a href="https://www.flottentruempelung.at/" class="hover:underline">Home</a> | <a href="https://www.flottentruempelung.at/impressum/" class="hover:underline">Impressum</a>
+        <a href="/" class="hover:underline">Home</a> | <a href="/impressum/" class="hover:underline">Impressum</a>
       </div>
     </div>
   </section>
