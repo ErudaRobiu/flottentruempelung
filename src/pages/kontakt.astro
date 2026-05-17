@@ -1,0 +1,227 @@
+---
+import "../styles/global.css";
+---
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontakt - FlottEntrümpelung</title>
+  <meta name="description" content="Kontaktieren Sie FlottEntrümpelung für eine stress- und sorgenfreie Entrümpelung." />
+  <link rel="icon" href="/images/flott-favicon.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white border-b border-border-gray">
+    <div class="container flex items-center justify-between py-3">
+      <a href="/">
+        <img src="/images/flott-logo.png" alt="FlottEntrümpelung" class="h-8 md:h-10" width="490" height="64" />
+      </a>
+      <nav class="hidden md:flex items-center gap-6 font-medium text-[15px]">
+        <a href="/" class="text-secondary hover:text-primary transition-colors">Home</a>
+        <a href="/preise/" class="text-secondary hover:text-primary transition-colors">Preise</a>
+        <a href="/kontakt/" class="text-primary font-semibold">Kontakt</a>
+      </nav>
+      <button id="mobile-menu-btn" class="md:hidden text-2xl text-secondary p-2" aria-label="Menu Toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-border-gray">
+      <a href="/" class="block px-6 py-4 font-medium text-secondary hover:bg-primary hover:text-white text-lg transition-colors">Home</a>
+      <a href="/preise/" class="block px-6 py-4 font-medium text-secondary hover:bg-primary hover:text-white text-lg transition-colors">Preise</a>
+      <a href="/kontakt/" class="block px-6 py-4 font-medium text-primary bg-light-gray text-lg">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- PAGE TITLE -->
+  <section class="py-8">
+    <div class="container max-w-[960px]">
+      <h1 class="text-2xl md:text-[26px] font-semibold text-primary">Kontakt</h1>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="pb-10 reveal">
+    <div class="container max-w-[580px]">
+      <h3 class="text-xl font-semibold text-primary mb-1">Kontaktformular</h3>
+      <p class="text-secondary text-sm mb-2">Kontaktieren Sie uns</p>
+      <div class="border-t border-primary mb-5"></div>
+
+      <form class="space-y-4" name="Kontakt" method="post" action="#">
+        <div>
+          <label class="block font-medium text-sm mb-1">Name <span class="text-red-500">*</span></label>
+          <input type="text" placeholder="Name" required class="form-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-medium text-sm mb-1">Telefon <span class="text-red-500">*</span></label>
+            <input type="tel" placeholder="Telefon" required class="form-input" />
+          </div>
+          <div>
+            <label class="block font-medium text-sm mb-1">Email <span class="text-red-500">*</span></label>
+            <input type="email" placeholder="Email" required class="form-input" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium text-sm mb-1">Nachricht</label>
+          <textarea rows="4" placeholder="Ihre Nachricht" class="form-input resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full btn-accent font-medium py-3 rounded flex items-center justify-center gap-2 text-[15px]">
+          <span>Abschicken</span>
+          <i class="fas fa-angle-right"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO -->
+  <section class="pb-14 reveal">
+    <div class="container max-w-[580px]">
+      <ul class="space-y-4 text-center">
+        <li>
+          <a href="tel:+4366499429813" class="inline-flex items-center gap-3 text-xl font-semibold text-secondary hover:text-primary transition-colors">
+            <i class="fas fa-phone-square-alt text-accent text-[36px]"></i>
+            <span>0664 9942 9813 anrufen</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/4366499429813" target="_blank" class="inline-flex items-center gap-3 text-xl font-semibold text-secondary hover:text-primary transition-colors">
+            <i class="fab fa-whatsapp-square text-accent text-[36px]"></i>
+            <span>Per WhatsApp kontaktieren</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:office@flottentruempelung.at" class="inline-flex items-center gap-3 text-xl font-semibold text-secondary hover:text-primary transition-colors">
+            <i class="fas fa-envelope-square text-accent text-[36px]"></i>
+            <span>office@flottentruempelung.at</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ÖSTERREICHWEIT -->
+  <section class="bg-light-gray">
+    <div class="container grid md:grid-cols-2 gap-6 items-center py-0">
+      <div>
+        <img src="/images/AT-1.png" alt="Österreich" class="w-[80%]" width="634" height="325" style="filter: brightness(0.54) contrast(1.23) saturate(1.05) hue-rotate(184deg);" />
+      </div>
+      <div>
+        <div class="bg-primary text-white font-semibold text-[19px] px-2.5 py-2.5 mb-4 text-center">Unser Angebot ist ÖSTERREICHWEIT gültig.</div>
+        <div class="grid grid-cols-2 gap-x-0 gap-y-0">
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Wien</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Niederösterreich</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Burgenland</li>
+          </ul>
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Oberösterreich</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Kärnten</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Tirol, Vorarlberg</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA BAR -->
+  <section class="bg-primary py-5">
+    <div class="container grid md:grid-cols-3 gap-6 items-end">
+      <div>
+        <form class="flex" name="Rückruf" method="post" action="#">
+          <div class="w-[60%]">
+            <label class="block text-white text-sm mb-1">Rückruf anfordern</label>
+            <input type="tel" placeholder="Ihre Telefonnummer" required class="w-full bg-white px-3 py-2 text-sm rounded-l" />
+          </div>
+          <button type="submit" class="w-[40%] btn-accent px-4 py-2 rounded-r font-medium flex items-center justify-center gap-1 self-end text-sm">
+            <span>Absenden</span>
+            <i class="fas fa-angle-right"></i>
+          </button>
+        </form>
+      </div>
+      <div class="text-center">
+        <a href="tel:+4366499429813" class="inline-flex items-center gap-3 text-white text-2xl md:text-[28px] font-semibold hover:opacity-80 transition-opacity">
+          <i class="fas fa-phone-alt text-accent text-[36px]"></i>
+          <span>0664 9942 9813</span>
+        </a>
+      </div>
+      <div class="text-center">
+        <a href="mailto:office@flottentruempelung.at" class="inline-flex items-center gap-3 text-white text-base md:text-[18px] font-semibold hover:opacity-80 transition-opacity">
+          <i class="fas fa-envelope text-accent text-[41px]"></i>
+          <span>office@flottentruempelung.at</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER: DARK SERVICES -->
+  <section class="bg-footer-dark py-5">
+    <div class="container grid grid-cols-1 md:grid-cols-3 gap-0 text-white text-sm font-medium">
+      <ul class="space-y-0.5">
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Haushaltsauflösungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Wohnungsräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Verlassenschaftsräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Räumung von Gemeindewohnungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Räumung von „Messie"-Wohnungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Betriebsauflösungen</li>
+      </ul>
+      <ul class="space-y-0.5">
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Büroräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Geschäftsräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Firmenräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Lagerräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Kellerräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Dachbodenräumungen</li>
+      </ul>
+      <ul class="space-y-2">
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Unverbindliches Angebot</li>
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Kurzfristige Termine</li>
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Langjährige Erfahrung</li>
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Faire & transparente Preise</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COPYRIGHT -->
+  <section class="bg-primary py-3">
+    <div class="container flex items-center justify-between text-white text-sm">
+      <p>© FlottEntrümpelung</p>
+      <div class="text-right">
+        <a href="https://www.flottentruempelung.at/" class="hover:underline">Home</a> | <a href="https://www.flottentruempelung.at/impressum/" class="hover:underline">Impressum</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE STICKY BAR -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-primary z-50 grid grid-cols-3">
+    <a href="tel:+4366499429813" class="flex flex-col items-center justify-center py-2.5 text-white text-xs">
+      <i class="fas fa-phone-alt text-white text-base mb-0.5"></i>
+      <span>Anrufen</span>
+    </a>
+    <a href="mailto:office@flottentruempelung.at" class="flex flex-col items-center justify-center py-2.5 text-white text-xs">
+      <i class="fas fa-envelope text-white text-base mb-0.5"></i>
+      <span>E-Mail</span>
+    </a>
+    <a href="https://wa.me/4366499429813" class="flex flex-col items-center justify-center py-2.5 text-white text-xs">
+      <i class="fab fa-whatsapp text-white text-base mb-0.5"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

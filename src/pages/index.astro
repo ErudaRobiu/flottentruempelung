@@ -1,0 +1,395 @@
+---
+import "../styles/global.css";
+---
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlottEntrümpelung: Haus-, Wohnungsräumung, Entrümpelung</title>
+  <meta name="description" content="FlottEntrümpelung sorgen für eine stress- und sorgenfreie Entrümpelung. Wir entrümpeln schnell, gründlich, günstig und besenrein!" />
+  <link rel="icon" href="/images/flott-favicon.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white border-b border-border-gray">
+    <div class="container flex items-center justify-between py-3">
+      <a href="/">
+        <img src="/images/flott-logo.png" alt="FlottEntrümpelung" class="h-8 md:h-10" width="490" height="64" />
+      </a>
+      <nav class="hidden md:flex items-center gap-6 font-medium text-[15px]">
+        <a href="/" class="text-primary font-semibold">Home</a>
+        <a href="/preise/" class="text-secondary hover:text-primary transition-colors">Preise</a>
+        <a href="/kontakt/" class="text-secondary hover:text-primary transition-colors">Kontakt</a>
+      </nav>
+      <button id="mobile-menu-btn" class="md:hidden text-2xl text-secondary p-2" aria-label="Menu Toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-border-gray">
+      <a href="/" class="block px-6 py-4 font-medium text-primary bg-light-gray text-lg">Home</a>
+      <a href="/preise/" class="block px-6 py-4 font-medium text-secondary hover:bg-primary hover:text-white text-lg transition-colors">Preise</a>
+      <a href="/kontakt/" class="block px-6 py-4 font-medium text-secondary hover:bg-primary hover:text-white text-lg transition-colors">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="min-h-[560px] flex items-center" style="background: linear-gradient(90deg, #FFFFFF 0%, #F0F0F0 100%);">
+    <div class="container grid md:grid-cols-2 gap-8 py-12 md:py-16 items-center">
+      <div class="reveal">
+        <div class="inline-block bg-primary px-3 py-2 mb-4">
+          <span class="text-white font-semibold text-[28px] md:text-[36px] leading-tight">Räumungen & Entrümpelungen</span>
+        </div>
+        <div class="mt-4 text-secondary font-semibold text-2xl md:text-[33px] leading-snug">
+          Entrümpelungen schon ab <span class="text-primary relative">€15/m³<svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 100 8" preserveAspectRatio="none"><ellipse cx="50" cy="4" rx="50" ry="3" fill="none" stroke="#00AD45" stroke-width="2" opacity="0.5"/></svg></span>
+        </div>
+
+        <ul class="mt-6 space-y-2.5">
+          {["Wohnungsräumungen", "Hausräumungen", "Kellerräumungen", "Dachbodenräumungen", "Garagenräumungen", "Entrümpelungen"].map(item => (
+            <li class="flex items-center gap-3 text-xl md:text-[28px] font-medium">
+              <i class="fas fa-chevron-circle-right text-accent text-2xl md:text-3xl"></i>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a href="#anfrage" class="inline-flex items-center gap-2 btn-accent font-medium px-8 py-4 rounded mt-7 text-lg">
+          <span>Unverbindliches Angebot</span>
+          <i class="fas fa-chevron-right text-sm"></i>
+        </a>
+      </div>
+      <div class="flex justify-center reveal" style="transition-delay: 150ms;">
+        <img src="/images/flott-head.jpg" alt="Entrümpelung" class="w-full max-w-[520px] rounded-sm" width="550" height="600" style="filter: brightness(1.22) saturate(0.78);" />
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO + FORM -->
+  <section class="bg-[#FDFDFD] py-10 md:py-14">
+    <div class="container grid md:grid-cols-2 gap-10 lg:gap-14">
+      <!-- Left -->
+      <div class="reveal">
+        <h1 class="text-[24px] md:text-[26px] font-semibold text-primary leading-tight mb-4">Ihre Zuverlässige Entrümpelungsfirma</h1>
+        <p class="text-secondary leading-relaxed mb-3">Wir entrümpeln <strong>schnell</strong>, <strong>gründlich</strong> und <strong>günstig</strong>. Nach nur wenigen Stunden übergeben wir Ihr Haus oder Ihre Wohnung <u><strong>besenrein</strong></u>!</p>
+        <p class="text-secondary leading-relaxed mb-6">Entrümpelungsexperten sorgen für eine <strong>stress- und sorgenfreie Entrümpelung</strong>.</p>
+
+        <div class="grid grid-cols-2 gap-x-4 gap-y-3 items-start mb-6">
+          <ul class="space-y-2.5">
+            {["Umfassende Beratung", "Faire Preise", "Unverbindliches Angebot", "Besenreine Übergabe"].map(item => (
+              <li class="flex items-center gap-2 text-[15px]">
+                <i class="fas fa-check text-accent"></i>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="text-right -mt-3">
+            <a href="/preise/">
+              <img src="/images/flott-aktion.png" alt="Aktion" class="w-[140px] inline-block hover:scale-105 transition-transform" width="512" height="512" />
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3 mb-6">
+          <a href="tel:+4366499429813" class="flex items-center gap-3 text-[22px] font-semibold text-secondary hover:text-primary transition-colors">
+            <i class="fas fa-phone-square-alt text-accent text-[36px]"></i>
+            <span>0664 9942 9813</span>
+          </a>
+          <div class="flex gap-4">
+            <a href="https://wa.me/4366499429813" target="_blank" class="flex items-center gap-2 text-[22px] font-semibold text-secondary hover:text-primary transition-colors">
+              <i class="fab fa-whatsapp-square text-accent text-[36px]"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:office@flottentruempelung.at" class="flex items-center gap-2 text-[22px] font-semibold text-secondary hover:text-primary transition-colors">
+              <i class="fas fa-envelope-square text-accent text-[36px]"></i>
+              <span>E-Mail</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="text-secondary text-[15px]">Sie benötigen eine rasche und günstige Räumung und Entrümpelung Ihrer Wohnung oder Ihres Hauses?</p>
+        <p class="text-secondary text-[15px] font-medium">Fordern Sie Ihr persönliches Angebot jetzt gleich an!</p>
+      </div>
+
+      <!-- Right: Form -->
+      <div id="anfrage" class="reveal" style="transition-delay: 100ms;">
+        <div class="bg-white rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.15)] border border-light-gray p-5 md:p-6">
+          <h3 class="text-xl font-semibold text-primary">Angebot einholen</h3>
+          <p class="text-text-gray text-sm -mt-1 mb-2">KOSTENLOS & UNVERBINDLICH</p>
+          <div class="border-t border-primary mb-4"></div>
+
+          <form class="space-y-3" name="Anfrage" method="post" action="#">
+            <div>
+              <label class="block font-medium text-sm mb-1">Adresse <span class="text-red-500">*</span></label>
+              <input type="text" placeholder="Adresse" required class="form-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block font-medium text-sm mb-1">Objekte</label>
+                <div class="space-y-1.5 text-sm">
+                  {["Wohnung", "Haus", "Keller", "Garage", "Messiwohnung", "Betrieb", "Sonstiges"].map(item => (
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" value={item} class="accent-accent" />
+                      <span>{item}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label class="block font-medium text-sm mb-1">Ergänzungen</label>
+                <textarea rows="5" placeholder="Beschreiben Sie was entrümpelt wird." class="form-input resize-none"></textarea>
+              </div>
+            </div>
+            <div>
+              <label class="block font-medium text-sm mb-1">Name <span class="text-red-500">*</span></label>
+              <input type="text" placeholder="Name" required class="form-input" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block font-medium text-sm mb-1">Telefon <span class="text-red-500">*</span></label>
+                <input type="tel" placeholder="Telefon" required class="form-input" />
+              </div>
+              <div>
+                <label class="block font-medium text-sm mb-1">Email <span class="text-red-500">*</span></label>
+                <input type="email" placeholder="Email" required class="form-input" />
+              </div>
+            </div>
+            <button type="submit" class="w-full btn-accent font-medium py-3 rounded flex items-center justify-center gap-2 text-[15px]">
+              <span>Abschicken</span>
+              <i class="fas fa-angle-right"></i>
+            </button>
+          </form>
+
+          <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-4 text-xs text-secondary">
+            <li class="flex items-center gap-1"><i class="far fa-clock text-accent"></i> Angebot innerhalb von wenigen Minuten</li>
+            <li class="flex items-center gap-1"><i class="far fa-check-circle text-accent"></i> 100% kostenlos</li>
+            <li class="flex items-center gap-1"><i class="fas fa-lock text-accent text-[10px]"></i> Sichere Übertragung der Daten</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="py-8">
+    <div class="container reveal">
+      <div class="bg-white rounded-[10px] shadow-[0_0_30px_rgba(0,0,0,0.12)] grid md:grid-cols-3 items-center p-6 md:p-8 gap-6">
+        <div class="text-center">
+          <h2 class="text-xl font-semibold text-primary mb-2">247 Bewertungen</h2>
+          <img src="/images/5stars-300x109.png" alt="5 Stars" class="mx-auto w-[180px] mb-2" width="300" height="109" />
+          <div class="text-lg font-medium">Sehr gut</div>
+          <div class="text-3xl font-bold text-primary">5/5</div>
+        </div>
+        <div>
+          <table class="w-full text-sm">
+            <tbody>
+              {[
+                ["Schnelle Termine", "5,0"],
+                ["Pünktlichkeit", "5,0"],
+                ["Zuverlässigkeit", "5,0"],
+                ["Preis-/ Leistungsv.", "4,9"],
+              ].map(([label, score]) => (
+                <tr>
+                  <td class="py-1.5">{label}</td>
+                  <td class="py-1.5"><img src="/images/5stars-300x109.png" alt="5 Stars" class="w-[100px]" /></td>
+                  <td class="py-1.5 text-right font-medium">{score}</td>
+                </tr>
+              ))}
+              <tr class="font-bold border-t border-border-gray">
+                <td class="py-1.5">Gesamt</td>
+                <td class="py-1.5"><img src="/images/5stars-300x109.png" alt="5 Stars" class="w-[100px]" /></td>
+                <td class="py-1.5 text-right">5,0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex justify-center">
+          <img src="/images/flott-reviews-1.png" alt="Bewertungen" class="w-[82%] -rotate-[13deg]" width="600" height="400" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAUSHALTSAUFLÖSUNGEN -->
+  <section class="my-10 md:my-14 reveal">
+    <div class="container grid md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h2 class="inline-block bg-primary text-white font-semibold text-xl md:text-[24px] px-3 py-2 mb-4 leading-tight">Haushaltsauflösungen</h2>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 mb-5">
+          {["Wohnungsräumung", "Hausräumung", "Verlassenschaftsräumung", 'Räumung von „Messie"-Wohnungen', "Kellerräumung & Dachbodenräumung"].map(item => (
+            <li class="flex items-center gap-2 text-sm"><i class="fas fa-check text-accent"></i> {item}</li>
+          ))}
+        </ul>
+        <div class="space-y-3 text-secondary text-[15px] leading-relaxed">
+          <p>Sie benötigen dringend professionelle Hilfe bei Ihrer anstehenden Haushaltsauflösung? <b>Entrümpelungsexperten</b>, Ihre zuverlässige Räumungsfirma, räumt Ihre Wohnung im Nu.</p>
+          <p>Mit unserem fachlichen Know-how und einem eingespielten Räumungsteam sind wir in der Lage <b>schnell und zuverlässig</b> auf jede Haushaltsauflösung österreichweit zu reagieren.</p>
+          <p>Wir räumen Ihre Wohnung bzw. Ihr Haus besenrein und transportieren den gesamten Hausrat an den gewünschten Bestimmungsort.<br/>Darüber hinaus übernehmen unsere Räumungsprofis alle Arbeiten, die im Zuge Ihrer Haushaltsauflösung anfallen.</p>
+        </div>
+      </div>
+      <div class="flex items-start justify-center">
+        <img src="/images/wohnungsraeumung.jpg" alt="Wohnungsräumung" class="w-full rounded" width="570" height="441" style="filter: brightness(1.02) saturate(1.13);" />
+      </div>
+    </div>
+  </section>
+
+  <!-- BETRIEBSAUFLÖSUNGEN -->
+  <section class="my-10 md:my-14 reveal">
+    <div class="container grid md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h2 class="inline-block bg-primary text-white font-semibold text-xl md:text-[24px] px-3 py-2 mb-4 leading-tight">Betriebsauflösungen</h2>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 mb-5">
+          {["Büroräumung", "Firmenräumung", "Geschäftsräumung", "Lagerräumung", "Räumung von Hotels, Cafes, Restaurants"].map(item => (
+            <li class="flex items-center gap-2 text-sm"><i class="fas fa-check text-accent"></i> {item}</li>
+          ))}
+        </ul>
+        <div class="space-y-3 text-secondary text-[15px] leading-relaxed">
+          <p>Eine Betriebsauflösung steht an und Sie benötigen dringend Unterstützung? Entrümpelungsexperten helfen Ihnen dabei, die Räumung Ihres Büros bzw. Ihres Betriebes effektiv und rasch in die Tat umzusetzen. Als professionelle Räumungsfirma sind wir Ihnen gerne bei Ihrer Büroauflösung, Lagerräumung, Werkstatträumung, Industrieauflösung oder Praxisräumung behilflich.</p>
+          <p>Da keine Betriebsauflösung der anderen gleicht, haben wir für Sie ein individuelles Räumungspaket geschnürt, welches auf Ihre individuellen Wünsche und Bedürfnisse zugeschnitten wird. Dieses umfasst im Allgemeinen folgende Arbeitsleistungen, die wir gerne für Sie übernehmen:</p>
+        </div>
+      </div>
+      <div class="flex items-start justify-center">
+        <img src="/images/bueroraeumung.jpg" alt="Büroräumung" class="w-full rounded" width="570" height="441" style="filter: brightness(1.02) saturate(1.13);" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mt-2 mb-10 text-center">
+    <div class="container">
+      <a href="#anfrage" class="inline-flex items-center gap-2 btn-accent font-medium px-8 py-3 rounded text-[15px] hover:scale-105 transition-transform">
+        <span>Angebot einholen</span>
+        <i class="fas fa-angle-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ÖSTERREICHWEIT -->
+  <section class="bg-light-gray">
+    <div class="container grid md:grid-cols-2 gap-6 items-center py-0">
+      <div>
+        <img src="/images/AT-1.png" alt="Österreich" class="w-[80%]" width="634" height="325" style="filter: brightness(0.54) contrast(1.23) saturate(1.05) hue-rotate(184deg);" />
+      </div>
+      <div>
+        <div class="bg-primary text-white font-semibold text-[19px] px-2.5 py-2.5 mb-4 text-center">Unser Angebot ist ÖSTERREICHWEIT gültig.</div>
+        <div class="grid grid-cols-2 gap-x-0 gap-y-0">
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Wien</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Niederösterreich</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Burgenland</li>
+          </ul>
+          <ul class="space-y-1.5">
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Oberösterreich</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Kärnten</li>
+            <li class="flex items-center gap-3 text-[24px] font-normal"><i class="fas fa-caret-square-right text-accent text-[36px]"></i> Tirol, Vorarlberg</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA BAR -->
+  <section class="bg-primary py-5">
+    <div class="container grid md:grid-cols-3 gap-6 items-end">
+      <div>
+        <form class="flex" name="Rückruf" method="post" action="#">
+          <div class="w-[60%]">
+            <label class="block text-white text-sm mb-1">Rückruf anfordern</label>
+            <input type="tel" placeholder="Ihre Telefonnummer" required class="w-full bg-white px-3 py-2 text-sm rounded-l" />
+          </div>
+          <button type="submit" class="w-[40%] btn-accent px-4 py-2 rounded-r font-medium flex items-center justify-center gap-1 self-end text-sm">
+            <span>Absenden</span>
+            <i class="fas fa-angle-right"></i>
+          </button>
+        </form>
+      </div>
+      <div class="text-center">
+        <a href="tel:+4366499429813" class="inline-flex items-center gap-3 text-white text-2xl md:text-[28px] font-semibold hover:opacity-80 transition-opacity">
+          <i class="fas fa-phone-alt text-accent text-[36px]"></i>
+          <span>0664 9942 9813</span>
+        </a>
+      </div>
+      <div class="text-center">
+        <a href="mailto:office@flottentruempelung.at" class="inline-flex items-center gap-3 text-white text-base md:text-[18px] font-semibold hover:opacity-80 transition-opacity">
+          <i class="fas fa-envelope text-accent text-[41px]"></i>
+          <span>office@flottentruempelung.at</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER: DARK SERVICES -->
+  <section class="bg-footer-dark py-5">
+    <div class="container grid grid-cols-1 md:grid-cols-3 gap-0 text-white text-sm font-medium">
+      <ul class="space-y-0.5">
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Haushaltsauflösungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Wohnungsräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Verlassenschaftsräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Räumung von Gemeindewohnungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Räumung von „Messie"-Wohnungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Betriebsauflösungen</li>
+      </ul>
+      <ul class="space-y-0.5">
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Büroräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Geschäftsräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Firmenräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Lagerräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Kellerräumungen</li>
+        <li class="flex items-center gap-2"><i class="fas fa-check text-white text-[14px]"></i> Dachbodenräumungen</li>
+      </ul>
+      <ul class="space-y-2">
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Unverbindliches Angebot</li>
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Kurzfristige Termine</li>
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Langjährige Erfahrung</li>
+        <li class="flex items-center gap-3 text-base font-medium"><i class="far fa-check-circle text-white text-[28px]"></i> Faire & transparente Preise</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COPYRIGHT -->
+  <section class="bg-primary py-3">
+    <div class="container flex items-center justify-between text-white text-sm">
+      <p>© FlottEntrümpelung</p>
+      <div class="text-right">
+        <a href="https://www.flottentruempelung.at/" class="hover:underline">Home</a> | <a href="https://www.flottentruempelung.at/impressum/" class="hover:underline">Impressum</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE STICKY BAR -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-primary z-50 grid grid-cols-3">
+    <a href="tel:+4366499429813" class="flex flex-col items-center justify-center py-2.5 text-white text-xs">
+      <i class="fas fa-phone-alt text-white text-base mb-0.5"></i>
+      <span>Anrufen</span>
+    </a>
+    <a href="mailto:office@flottentruempelung.at" class="flex flex-col items-center justify-center py-2.5 text-white text-xs">
+      <i class="fas fa-envelope text-white text-base mb-0.5"></i>
+      <span>E-Mail</span>
+    </a>
+    <a href="https://wa.me/4366499429813" class="flex flex-col items-center justify-center py-2.5 text-white text-xs">
+      <i class="fab fa-whatsapp text-white text-base mb-0.5"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
